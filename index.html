@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>巷口慢慢咖啡 Slow Corner Café</title>
+    <style>
+        :root {
+            --primary: #5C3D2E;
+            --accent: #C68B59;
+            --bg-light: #FAFAFA;
+            --bg-card: #F5EFE6;
+            --text-dark: #2C2C2C;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            background-color: var(--bg-light); 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+            padding-bottom: 70px; 
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Navbar */
+        .navbar { background-color: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+        .logo { font-size: 1.25rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+        .logo span { font-size: 0.85rem; color: var(--accent); font-weight: normal; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero */
+        .hero { 
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), url('images/hero_banner.png') center/cover no-repeat;
+            color: var(--white);
+            padding: 110px 0;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.15rem; max-width: 680px; margin: 0 auto 30px; opacity: 0.95; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+        .btn { display: inline-block; padding: 12px 28px; border-radius: 25px; text-decoration: none; font-weight: bold; cursor: pointer; border: none; transition: all 0.2s; }
+        .btn-primary { background-color: var(--accent); color: var(--white); }
+        .btn-primary:hover { background-color: #b07848; }
+        .btn-secondary { border: 2px solid var(--white); color: var(--white); background: transparent; }
+        .btn-secondary:hover { background-color: var(--white); color: var(--primary); }
+
+        /* Badges */
+        .badges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 30px; }
+        .badge-card { background: rgba(255, 255, 255, 0.9); padding: 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; color: var(--primary); text-align: center; backdrop-filter: blur(4px); }
+
+        /* Featured Section with Images */
+        .featured-section { padding: 70px 0; background: var(--white); }
+        .section-title { text-align: center; color: var(--primary); font-size: 1.8rem; margin-bottom: 10px; }
+        .section-subtitle { text-align: center; color: var(--accent); margin-bottom: 40px; }
+        
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .gallery-card { background: var(--bg-light); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .gallery-card:hover { transform: translateY(-4px); }
+        .gallery-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .gallery-info { padding: 20px; }
+        .gallery-info h3 { color: var(--primary); margin-bottom: 8px; }
+
+        /* Menu */
+        .menu-section { background-color: var(--bg-card); padding: 70px 0; }
+        .menu-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .filter-btn { background: var(--white); border: 1px solid var(--accent); color: var(--primary); padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 500; }
+        .filter-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .menu-item { background: var(--white); padding: 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+
+        /* Workshop Banner */
+        .workshop-banner { 
+            background: linear-gradient(rgba(92, 61, 46, 0.85), rgba(92, 61, 46, 0.9)), url('images/hand_drip_workshop.png') center/cover no-repeat;
+            color: var(--white);
+            padding: 60px 20px;
+            border-radius: 16px;
+            margin: 50px 0;
+            text-align: center;
+        }
+        .workshop-banner h3 { font-size: 1.8rem; margin-bottom: 12px; color: #E8D8C4; }
+
+        /* Contact & Map */
+        .contact-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; align-items: center; margin-top: 30px; }
+        .contact-info { display: flex; flex-direction: column; gap: 12px; }
+        .contact-item { padding: 12px 16px; background: var(--white); border-radius: 8px; border-left: 4px solid var(--accent); }
+
+        /* Mobile Bar */
+        .mobile-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--primary); display: flex; justify-content: space-around; padding: 12px; z-index: 99; }
+        .mobile-bar a { color: var(--white); text-decoration: none; font-size: 0.85rem; font-weight: bold; }
+
+        @media (min-width: 769px) { .mobile-bar { display: none; } body { padding-bottom: 0; } }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">巷口慢慢咖啡 <span>Slow Corner Café</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">品牌理念</a></li>
+                    <li><a href="#featured">精選特色</a></li>
+                    <li><a href="#menu">美味菜單</a></li>
+                    <li><a href="#workshop">體驗活動</a></li>
+                    <li><a href="#contact">門市資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>在巷口，遇見慢慢沉澱的咖啡時光</h1>
+            <p>「巷口」象徵親切方便的日常感，「慢慢」代表無需趕時間，可以慢慢品飲咖啡、享受生活。</p>
+            <div>
+                <a href="#menu" class="btn btn-primary">瀏覽美味菜單</a>
+                <a href="#contact" class="btn btn-secondary">探訪門市位置</a>
+            </div>
+            <div class="badges-grid">
+                <div class="badge-card">🪑 約 30 席座位</div>
+                <div class="badge-card">📶 免費 Wi-Fi</div>
+                <div class="badge-card">🔌 提供插座</div>
+                <div class="badge-card">☕ 新鮮豆現點現做</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured" class="featured-section">
+        <div class="container">
+            <h2 class="section-title">熱門餐飲與特調</h2>
+            <p class="section-subtitle">每一口都是現點現做的美味質感</p>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="images/latte_cake.png" alt="拿鐵咖啡與手作巧克力蛋糕" class="gallery-img">
+                    <div class="gallery-info">
+                        <h3>拿鐵咖啡 & 巧克力蛋糕</h3>
+                        <p>濃郁奶香的滑順拿鐵，搭配香濃綿密的巧克力蛋糕，最完美的下午茶組合。</p>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/ham_cheese_toast.png" alt="火腿起司吐司與美式咖啡" class="gallery-img">
+                    <div class="gallery-info">
+                        <h3>火腿起司熱壓吐司</h3>
+                        <p>簡單經典的現烤輕食，爆漿金黃起司與鹹香火腿，搭配美式咖啡更覺滿足。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 style="text-align:center; color:var(--primary); margin-bottom:20px;">美味菜單</h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" onclick="filterMenu('all')">全部品項</button>
+                <button class="filter-btn" onclick="filterMenu('coffee')">咖啡系列</button>
+                <button class="filter-btn" onclick="filterMenu('tea')">茶飲與甜點</button>
+                <button class="filter-btn" onclick="filterMenu('snack')">現烤輕食</button>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item" data-cat="coffee"><div><h3>美式咖啡</h3><p>經典熱銷</p></div><strong>NT$ 60</strong></div>
+                <div class="menu-item" data-cat="coffee"><div><h3>拿鐵咖啡</h3><p>濃郁奶香</p></div><strong>NT$ 80</strong></div>
+                <div class="menu-item" data-cat="tea"><div><h3>鮮奶茶</h3><p>香醇茶香</p></div><strong>NT$ 65</strong></div>
+                <div class="menu-item" data-cat="tea"><div><h3>巧克力蛋糕</h3><p>手作甜點</p></div><strong>NT$ 90</strong></div>
+                <div class="menu-item" data-cat="snack"><div><h3>火腿起司吐司</h3><p>現烤熱壓</p></div><strong>NT$ 75</strong></div>
+            </div>
+
+            <div id="workshop" class="workshop-banner">
+                <h3>每月咖啡體驗活動</h3>
+                <p>跟著專業講師親手體驗手沖風味，交流慢活咖啡文化。店內名額有限，歡迎預約參加！</p>
+                <a href="#contact" class="btn btn-primary" style="margin-top: 15px;">關注最新活動通知</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="padding: 70px 0;">
+        <div class="container">
+            <h2 style="text-align:center; color:var(--primary);">門市資訊與地圖</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item"><strong>📍 地址：</strong>台中市西屯區○○路100號</div>
+                    <div class="contact-item"><strong>📞 電話：</strong>04-0000-0000</div>
+                    <div class="contact-item"><strong>🕒 營業時間：</strong>週一至週日 10:00～21:00</div>
+                    <div class="contact-item"><strong>🚌 交通：</strong>公車站步行約 5 分鐘</div>
+                </div>
+                <div>
+                    <iframe 
+                        title="巷口慢慢咖啡門市位置"
+                        src="https://maps.google.com/maps?q=Taichung&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="280" 
+                        style="border:0; border-radius:12px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="mobile-bar">
+        <a href="tel:04-0000-0000">📞 直撥電話</a>
+        <a href="https://maps.google.com/?q=Taichung" target="_blank" rel="noopener">🗺️ 地圖導航</a>
+    </div>
+
+    <script>
+        function filterMenu(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-cat') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
